@@ -1,3 +1,5 @@
+The following are useful tips that I've found during my travels. There should be nothing earth-shattering here. But, these were hard-won tricks that I wanted to keep ahold of.
+
 =Unix=
 ==Command Line==
 ===Finding files within a range===
@@ -37,3 +39,54 @@ I had the case where I wanted to select among different versions of a particular
 ===Generating random values for file names, etc===
 The /dev/random device is a reasonable source of random tokens for use with temporary file names, etc.
  od -An -N<number of bytes for token> -x /dev/random | sed 's/\s//g'
+
+
+==Tools==
+===vi===
+====Interactive search/replace====
+Simply:
+ %s/<old>/<new>/gc
+
+==Connectivity==
+===vnc===
+====Connecting to server via vnc====
+Start the VNC server with:
+ vncserver
+Attempt a connect with:
+ vncviewer <host>:<display_#>
+If the display looks incredibly stripped down and unusable, start by quitting the server:
+ vncserver -kill :<display_#>
+Edit the xstartup file and ensure the following two lines are uncommented:
+ unset SESSION_MANAGER
+ exec /etc/X11/xinit/xinitrc
+Restart the server:
+ vncserver
+
+==Shell Scripting==
+===Executing an action when a shell script finishes===
+Use trap. For example:
+ trap '<some command>' <signal>
+
+===Locking a script execution to a single instance===
+Use the creation of a director as a signal that another instance of the script is running. For example:
+ # Lock
+ lockDirection=/tmp/${scriptName}.lock
+ if mkdir ${lockDirector} 2> /dev/null ; then
+  
+  # Register a trap for when the script finishes, to remove the directory
+  trap 'rm -rf "${lockDirectory}"' 0
+ else
+   echo "WARN: Another instance is running on lock \"${lockDirectory}\"."
+   exit 1
+ fi
+This is, of course, not 100% reliable, but has been good enough for past purposes.
+
+===Moving unlocked files===
+Use lsof to find open file handles. For example:
+ # For each file, see if it's open. If not, move it to the output folder
+ for inputFile in ${inputfiles}
+ do
+  if ! lsof "${inputFile}" > /dev/null 2>&1 ; then
+    # ... code that performs the copy/move ...
+  fi
+ done
