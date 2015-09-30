@@ -90,3 +90,36 @@ Use lsof to find open file handles. For example:
     # ... code that performs the copy/move ...
   fi
  done
+
+
+=Java=
+==Tricks==
+===Replacing invalid XML characters===
+  private static final Pattern INVALID_CHARACTERS_PATTERN = Pattern.compile("[^\u0001-\uD7FF\uE000-\uFFFD\uD800\uDC00-uDBFF\uDFFF]");
+  private static final Pattern INVALID_CHARACTERS_PATTERN_2 = Pattern.compile("[^\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-uDBFF\uDFFF]");
+
+==Unit Testing==
+===Mockito===
+====Sophisticated stubbing functionality====
+Most of the time, stubbing functionality wiht Mockito is faily simple and falls along the lines of:
+ when(obj.method(args)).thenReturn(value);
+Sometimes, however, it is necessary to perform some more sophisticated stubbing functionality, such as taking an argument and setting something on it, or calculating another value based on the argument. Here's where an anonymous Answer comes to the rescue:
+ when(obj.method(args)).then(new Answer<T>() {
+  @Override
+  public T answer(InvocationOnMock invocation) throws Throwable {
+   Object[] args = invocation.getArguments();
+   T value = ...; // do something with the arguments to produce a value of type T
+   return value;
+  }
+});
+Likewise, there are situations, particularly with void methods, where you have to switch up the syntax, as the stubbing functionality above does not support void return methods:
+ doThrow(exceptionclass).when(obj).method(args);
+ 
+ doAnswer(new Answer() {
+  @Override
+  public Object answer(InvocationOnMock invocation) throws Throwable {
+    Object[] args = invocation.getArguments();
+    // manipulate the arguments as desired
+    return null;
+  }
+ });
