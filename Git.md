@@ -1,3 +1,4 @@
+[Note: Many of these were generated over years of development, working in a closed development environment where access to the latest and greatest tools and methodologies was not available. It may be that some of this guidance is obsolete and will be updated.]
 
 ## Useful aliases
 co = checkout  
