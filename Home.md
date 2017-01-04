@@ -1,4 +1,7 @@
-The following are useful tips that I've found during my travels. There should be nothing earth-shattering here. But, these were hard-won tricks that I wanted to keep ahold of.  
+The following is a list of classic go-to tips that I uncovered in the course of my development career. Before I had a GitHub account that I could access easily, I kept them in a text file, then on an internal wiki, and would refer to and share them as needed. 
+
+As I re-read them, their utility seems suspect. As I have evolved as a developer, keeping some of these around may seem quaint. And, yet, they were still of use at one time or another, to solve one obscure little problem that it took scouring blog posts to come to. So, I would still like to keep them around on the rare chance that they may be of use to someone else.
+
   
 # Unix
 ## Command Line
